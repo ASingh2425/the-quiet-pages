@@ -1,0 +1,51 @@
+{
+  "name": "the-quiet-pages",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "backend": "tinbase start --engine wasm",
+    "backend:test": "node scripts/test-backend.mjs",
+    "test": "vitest run tests/unit",
+    "test:security": "vitest run tests/security",
+    "test:e2e": "playwright test",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/im-fell-double-pica": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.95.0",
+    "radix-ui": "^1.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "tinbase": "^0.25.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

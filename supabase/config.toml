@@ -1,0 +1,34 @@
+# Used by the Supabase CLI for local development, and by `supabase config push` for a hosted project.
+project_id = "the-quiet-pages"
+
+[api]
+enabled = true
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/reset-password"]
+# An access token already issued stays valid until it expires, so keep it short: 15 minutes.
+jwt_expiry = 900
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# After you have created your own journal, set this to false to close the door behind you.
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+secure_password_change = true
+
+[auth.email.template.recovery]
+subject = "Reset your Quiet Pages password"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.confirmation]
+subject = "Confirm your email for The Quiet Pages"
+content_path = "./supabase/templates/confirmation.html"
