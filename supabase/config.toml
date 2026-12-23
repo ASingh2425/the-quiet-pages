@@ -8,8 +8,8 @@ max_rows = 1000
 
 [auth]
 enabled = true
-site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:5173/reset-password"]
+site_url = "https://the-quiet-pages-bice.vercel.app"
+additional_redirect_urls = ["http://localhost:5173/reset-password", "https://the-quiet-pages-bice.vercel.app/reset-password"]
 # An access token already issued stays valid until it expires, so keep it short: 15 minutes.
 jwt_expiry = 900
 enable_refresh_token_rotation = true
