@@ -36,16 +36,25 @@ Note: Workspace is inside OneDrive (synced folder).
 - **Status:** Done
 - **Evidence:**
   - Ran local `npm run backend` + `npm run dev`, created test account `reader@example.com`, confirmed via `http://127.0.0.1:54321/inbox/`.
-  - Inspected via browser subagent and Playwright capture script; saved 29 screenshots + `08-console-log.txt` + `recordings/opening-and-page-turn.webm` as artifacts in `C:\Users\Anvesha\.gemini\antigravity\brain\667a2eaa-07f4-4fee-bd51-3dd0df13dd71\`.
-  - Verified 0 console errors and 0 page errors.
-  - UI/UX review: leather cover textures/foil/clasp, 3D cover opening + marbled endpaper, 13-strip curved page turn with foreshortened text and cast shadow, tactile paper & EB Garamond typography, multi-page writing & caret crossing, all 6 covers & 7 interior themes, Contents/Calendar, and 390x844 phone layout all look authentic and clean. Note: what initially appeared to be scroll-offset clipping after closing Customise on phone was confirmed to be mid-animation during the 1.05s Framer Motion return; once settled, layout is clean. No source edits required.
+  - Inspected via browser subagent and Playwright capture script; saved 29 screenshots + `08-console-log.txt` + `recordings/opening-and-page-turn.webm` as artifacts.
+  - Verified 0 console errors and 0 page errors. No source edits required.
   - Stopped local backend and Vite dev server.
 
 ## Stage 4: Create the real backend
-- **Status:** In Progress
+- **Status:** Done
+- **Evidence:**
+  - Created free-plan project `the-quiet-pages` (`hkeoqmobawsifcdgsyhj`) in `ap-south-1` (South Asia / Mumbai).
+  - Linked workspace and verified migration list (`20261222000000_quiet_pages.sql`).
+  - `npx supabase@latest db push --remote --yes`: applied `20261222000000_quiet_pages.sql`.
+  - Commented out custom email templates in `supabase/config.toml` (not permitted on Free tier with default email provider); `npx supabase@latest config push --yes` updated 5 auth settings (`site_url`, `additional_redirect_urls`, `jwt_expiry = 900`, `minimum_password_length = 10`, `secure_password_change = true`).
+  - `npx supabase@latest config diff`: `0` update differences (`minimum_password_length = 10`, `enable_confirmations = true`, `enable_anonymous_sign_ins = false`, `jwt_expiry = 900` confirmed).
+  - Wrote project URL and publishable/anon key to `.env.local` (ignored by git).
+  - Verified stranger REST requests with only the publishable/anon key:
+    - `journal_entries` -> `HTTP 401` (`42501 permission denied for table journal_entries`)
+    - `journal_preferences` -> `HTTP 401` (`42501 permission denied for table journal_preferences`)
 
 ## Stage 5: Put it online
-- **Status:** Pending
+- **Status:** In Progress
 
 ## Stage 6: Hand it to me
 - **Status:** Pending

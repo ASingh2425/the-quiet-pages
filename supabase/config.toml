@@ -25,10 +25,11 @@ double_confirm_changes = true
 enable_confirmations = true
 secure_password_change = true
 
-[auth.email.template.recovery]
-subject = "Reset your Quiet Pages password"
-content_path = "./supabase/templates/recovery.html"
-
-[auth.email.template.confirmation]
-subject = "Confirm your email for The Quiet Pages"
-content_path = "./supabase/templates/confirmation.html"
+# Custom email templates require custom SMTP on Supabase Free tier; the app works with default templates too.
+# [auth.email.template.recovery]
+# subject = "Reset your Quiet Pages password"
+# content_path = "./supabase/templates/recovery.html"
+#
+# [auth.email.template.confirmation]
+# subject = "Confirm your email for The Quiet Pages"
+# content_path = "./supabase/templates/confirmation.html"
