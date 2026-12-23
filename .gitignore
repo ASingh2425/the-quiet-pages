@@ -4,6 +4,7 @@ dist
 .env.*
 !.env.example
 .tinbase
+supabase/.temp
 test-results
 playwright-report
 *.log
