@@ -22,6 +22,7 @@ test('one page at a time, swiped, written on and customised by touch', async ({ 
   await swipe(page, 60, 340); await still(page);
   await expect(page.locator('.page-label')).toHaveText('Page 1');
   await page.locator('.half .writing').tap();
+  await expect(page.locator('.half .writing')).toBeFocused();
   await page.keyboard.press('Control+End');
   await page.keyboard.type(' By touch.');
   await still(page);

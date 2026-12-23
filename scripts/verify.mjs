@@ -17,9 +17,11 @@ for (let i = 0; !(await up()); i++) {
   await new Promise((r) => setTimeout(r, 1000));
 }
 const results = [];
+// Node 22's synchronous ESM loader hook fails on @supabase/auth-js circular CJS modules under Playwright.
+const env = { ...process.env, PLAYWRIGHT_FORCE_ASYNC_LOADER: process.env.PLAYWRIGHT_FORCE_ASYNC_LOADER ?? '1' };
 for (const name of ['typecheck', 'test', 'test:security', 'test:e2e', 'build']) {
   console.log(`\n=== ${name}`);
-  const { status } = spawnSync(`npm run ${name}`, { shell: true, stdio: 'inherit' });
+  const { status } = spawnSync(`npm run ${name}`, { shell: true, stdio: 'inherit', env });
   results.push([name, status === 0]);
 }
 console.log('\n=== Summary');
